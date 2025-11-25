@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Inventario - Andinos Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<script src="toast.js"></script>
+<body>
+   <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-icon">
+                    <svg fill="none" stroke="white" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </div>
+                <span class="sidebar-title">Andinos Pro</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    <span>Panel de Control</span>
+                </a>
+                
+                <a href="inventory.html" class="nav-item active">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                    <span>Inventario</span>
+                </a>
+                
+                <a href="movements.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                    </svg>
+                    <span>Movimientos</span>
+                </a>
+                <a href="prediction.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Predicción IA</span>
+                </a>
+                <a href="#" class="nav-item" onclick="cerrarSesion()" style="margin-top: auto; border-top: 1px solid #333; padding-top: 20px;">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Gestión de Inventario</h1>
+            </div>
+
+            <!-- Controls -->
+            <div class="content-card">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Filtrar por nombre...">
+                    </div>
+                    <button class="btn-export" onclick="exportPDF()">
+                        📄 Exportar PDF
+                    </button>
+                    <button class="btn-export" onclick="exportExcel()">
+                        📊 Exportar Excel
+                    </button>
+                    <button class="btn-add" onclick="openAddModal()">
+                        ➕ Añadir Nuevo Repuesto
+                    </button>
+                </div>
+
+                <!-- Table -->
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Stock</th>
+                            <th>Stock Mín.</th>
+                            <th>Proveedor</th>
+                            <th>Últ. Actualización</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTable">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 40px; color: #999;">
+                                Cargando inventario...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Agregar/Editar -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Añadir Nuevo Repuesto</h2>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="itemForm">
+                    <input type="hidden" id="itemId">
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" id="nombre" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Código</label>
+                            <input type="text" id="codigo" required>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Categoría</label>
+                            <select id="categoria" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="Motor">Motor</option>
+                                <option value="Frenos">Frenos</option>
+                                <option value="Eléctrico">Eléctrico</option>
+                                <option value="Suspensión">Suspensión</option>
+                                <option value="Refrigeración">Refrigeración</option>
+                                <option value="Ignición">Ignición</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Proveedor</label>
+                            <input type="text" id="proveedor" required>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Stock Actual</label>
+                            <input type="number" id="stock" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Stock Mínimo</label>
+                            <input type="number" id="stockMin" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <textarea id="descripcion" rows="3" placeholder="Descripción opcional del repuesto..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button class="btn-primary" onclick="saveItem()">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        let allRepuestos = [];
+        
+        // Verificar autenticación
+        auth.onAuthStateChanged(user => {
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                loadInventory();
+            }
+        });
+
+        // Cargar inventario
+        async function loadInventory() {
+            try {
+                const snapshot = await db.collection('repuestos').get();
+                allRepuestos = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderTable(allRepuestos);
+            } catch (error) {
+                console.error('Error cargando inventario:', error);
+            }
+        }
+
+        // Renderizar tabla
+        function renderTable(repuestos) {
+            const tbody = document.getElementById('inventoryTable');
+            
+            if (repuestos.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px; color: #999;">
+                            No hay repuestos registrados. Haz clic en "Añadir Nuevo Repuesto" para comenzar.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = repuestos.map(item => {
+                const isLowStock = item.stockActual <= item.stockMinimo;
+                const rowClass = isLowStock ? 'low-stock' : '';
+                const badge = isLowStock ? '<span class="badge low">Bajo</span>' : '';
+                
+                return `
+                    <tr class="${rowClass}">
+                        <td><strong>${item.codigo}</strong></td>
+                        <td>
+                            <strong>${item.nombre}</strong><br>
+                            <small style="color: #999;">${item.categoria}</small>
+                        </td>
+                        <td>${item.stockActual} ${badge}</td>
+                        <td>${item.stockMinimo}</td>
+                        <td>${item.proveedor}</td>
+                        <td>${new Date(item.ultimaActualizacion).toLocaleDateString('es-PE', { 
+                            day: '2-digit', 
+                            month: 'short', 
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn-icon" onclick="editItem('${item.id}')" title="Editar">✏️</button>
+                                <button class="btn-icon" onclick="deleteItem('${item.id}')" title="Eliminar">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Búsqueda
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const search = e.target.value.toLowerCase();
+            const filtered = allRepuestos.filter(item => 
+                item.nombre.toLowerCase().includes(search) ||
+                item.codigo.toLowerCase().includes(search) ||
+                item.categoria.toLowerCase().includes(search)
+            );
+            renderTable(filtered);
+        });
+
+        // Abrir modal agregar
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Añadir Nuevo Repuesto';
+            document.getElementById('itemForm').reset();
+            document.getElementById('itemId').value = '';
+            document.getElementById('itemModal').classList.add('active');
+        }
+
+        // Cerrar modal
+        function closeModal() {
+            document.getElementById('itemModal').classList.remove('active');
+        }
+
+        // Editar item
+        async function editItem(id) {
+            const item = allRepuestos.find(r => r.id === id);
+            if (!item) return;
+            
+            document.getElementById('modalTitle').textContent = 'Editar Repuesto';
+            document.getElementById('itemId').value = id;
+            document.getElementById('nombre').value = item.nombre;
+            document.getElementById('codigo').value = item.codigo;
+            document.getElementById('categoria').value = item.categoria;
+            document.getElementById('proveedor').value = item.proveedor;
+            document.getElementById('stock').value = item.stockActual;
+            document.getElementById('stockMin').value = item.stockMinimo;
+            document.getElementById('descripcion').value = item.descripcion || '';
+            
+            document.getElementById('itemModal').classList.add('active');
+        }
+
+        // Guardar item
+// Guardar item
+        async function saveItem() {
+            const id = document.getElementById('itemId').value;
+            const data = {
+                nombre: document.getElementById('nombre').value,
+                codigo: document.getElementById('codigo').value,
+                categoria: document.getElementById('categoria').value,
+                proveedor: document.getElementById('proveedor').value,
+                stockActual: parseInt(document.getElementById('stock').value),
+                stockMinimo: parseInt(document.getElementById('stockMin').value),
+                descripcion: document.getElementById('descripcion').value,
+                ultimaActualizacion: new Date().toISOString()
+            };
+            
+            try {
+                if (id) {
+                    await db.collection('repuestos').doc(id).update(data);
+                    showToast('Repuesto actualizado correctamente', 'success');
+                } else {
+                    await db.collection('repuestos').add(data);
+                    showToast('Repuesto agregado correctamente', 'success');
+                }
+                
+                closeModal();
+                loadInventory();
+            } catch (error) {
+                console.error('Error guardando repuesto:', error);
+                showToast('Error al guardar el repuesto', 'error');
+            }
+        }
+
+        // Eliminar item
+        async function deleteItem(id) {
+            if (!confirm('¿Estás seguro de eliminar este repuesto?')) return;
+            
+            try {
+                await db.collection('repuestos').doc(id).delete();
+                showToast('Repuesto eliminado correctamente', 'success');
+                loadInventory();
+            } catch (error) {
+                console.error('Error eliminando repuesto:', error);
+                showToast('Error al eliminar el repuesto', 'error');
+            }
+        }
+
+        // Exportar PDF
+        function exportPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            doc.setFontSize(18);
+            doc.text('Inventario - Taller Andinos SAC', 14, 20);
+            
+            doc.setFontSize(10);
+            doc.text(`Fecha: ${new Date().toLocaleDateString('es-PE')}`, 14, 30);
+            
+            let y = 40;
+            allRepuestos.forEach((item, index) => {
+                if (y > 270) {
+                    doc.addPage();
+                    y = 20;
+                }
+                
+                doc.text(`${item.codigo} - ${item.nombre}`, 14, y);
+                doc.text(`Stock: ${item.stockActual} | Min: ${item.stockMinimo}`, 14, y + 5);
+                y += 12;
+            });
+            
+            doc.save('inventario-andinos.pdf');
+        }
+
+        // Exportar Excel (CSV)
+        function exportExcel() {
+            let csv = 'Código,Nombre,Categoría,Stock,Stock Mínimo,Proveedor\n';
+            allRepuestos.forEach(item => {
+                csv += `${item.codigo},${item.nombre},${item.categoria},${item.stockActual},${item.stockMinimo},${item.proveedor}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'inventario-andinos.csv';
+            a.click();
+        }
+        // Cerrar sesión
+        function cerrarSesion() {
+            if (confirm('¿Estás seguro de cerrar sesión?')) {
+                auth.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        }
+    </script>
+</body>
+</html>

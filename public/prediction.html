@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicción de Stock - Andinos Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<script src="toast.js"></script>
+<body>
+<div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-icon">
+                    <svg fill="none" stroke="white" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </div>
+                <span class="sidebar-title">Andinos Pro</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    <span>Panel de Control</span>
+                </a>
+                
+                <a href="inventory.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                    <span>Inventario</span>
+                </a>
+                
+                <a href="movements.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                    </svg>
+                    <span>Movimientos</span>
+                </a>
+                
+                <a href="prediction.html" class="nav-item active">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Predicción IA</span>
+                </a>
+                
+                <a href="#" class="nav-item" onclick="cerrarSesion()" style="margin-top: auto; border-top: 1px solid #333; padding-top: 20px;">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>🤖 Predicción Inteligente de Stock</h1>
+                <p style="color: #666; margin-top: 8px;">Sistema de predicción basado en promedio móvil y análisis de tendencias</p>
+            </div>
+
+            <!-- Alert Card -->
+            <div class="content-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="font-size: 48px;">🧠</div>
+                    <div>
+                        <h2 style="color: white; margin-bottom: 8px;">Análisis Predictivo Activado</h2>
+                        <p style="opacity: 0.9;">El sistema analiza patrones de consumo histórico para predecir necesidades futuras de inventario</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictions Table -->
+            <div class="content-card">
+                <div class="card-header">
+                    <div>
+                        <h2>Alertas de Reabastecimiento</h2>
+                        <p class="card-subtitle">Predicciones basadas en consumo promedio de los últimos 30 días</p>
+                    </div>
+                    <button class="btn-primary" onclick="recalcular()" style="width: auto; padding: 10px 20px;">
+                        🔄 Recalcular Predicciones
+                    </button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Repuesto</th>
+                            <th>Stock Actual</th>
+                            <th>Consumo Promedio</th>
+                            <th>Días Restantes</th>
+                            <th>Predicción</th>
+                            <th>Acción Recomendada</th>
+                        </tr>
+                    </thead>
+                    <tbody id="predictionsTable">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 40px; color: #999;">
+                                Analizando datos históricos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="kpi-grid" style="margin-top: 20px;">
+                <div class="content-card">
+                    <h3 style="font-size: 14px; color: #666; margin-bottom: 12px;">🔴 Críticos (< 7 días)</h3>
+                    <div style="font-size: 36px; font-weight: 700; color: #d32f2f;" id="criticos">0</div>
+                </div>
+                
+                <div class="content-card">
+                    <h3 style="font-size: 14px; color: #666; margin-bottom: 12px;">⚠️ Advertencia (7-15 días)</h3>
+                    <div style="font-size: 36px; font-weight: 700; color: #f57c00;" id="advertencia">0</div>
+                </div>
+                
+                <div class="content-card">
+                    <h3 style="font-size: 14px; color: #666; margin-bottom: 12px;">✅ Estable (> 15 días)</h3>
+                    <div style="font-size: 36px; font-weight: 700; color: #388e3c;" id="estable">0</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // Verificar autenticación
+        auth.onAuthStateChanged(user => {
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                calcularPredicciones();
+            }
+        });
+
+        async function calcularPredicciones() {
+            try {
+                const repuestosSnap = await db.collection('repuestos').get();
+                const repuestos = repuestosSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                const movimientosSnap = await db.collection('movimientos')
+                    .where('tipo', '==', 'salida')
+                    .get();
+
+                const predicciones = [];
+                let criticos = 0, advertencia = 0, estable = 0;
+
+                for (const repuesto of repuestos) {
+                    // Obtener salidas del repuesto ordenadas por fecha
+                    const salidasRepuesto = movimientosSnap.docs
+                        .filter(doc => {
+                            const data = doc.data();
+                            return data.codigo === repuesto.codigo || data.repuesto === repuesto.nombre;
+                        })
+                        .map(doc => ({
+                            fecha: new Date(doc.data().fecha),
+                            cantidad: doc.data().cantidad
+                        }))
+                        .sort((a, b) => a.fecha - b.fecha);
+
+                    let consumoPromedioDiario, metodo;
+
+                    // Si hay suficientes datos, usar REGRESIÓN LINEAL
+                    if (salidasRepuesto.length >= 3) {
+                        // Preparar datos para regresión
+                        const fechaBase = salidasRepuesto[0].fecha.getTime();
+                        const puntosX = salidasRepuesto.map((s, i) => {
+                            const diasDesdeInicio = (s.fecha.getTime() - fechaBase) / (1000 * 60 * 60 * 24);
+                            return diasDesdeInicio;
+                        });
+                        const puntosY = salidasRepuesto.map(s => s.cantidad);
+
+                        // Calcular regresión lineal: y = mx + b
+                        const n = puntosX.length;
+                        const sumX = puntosX.reduce((a, b) => a + b, 0);
+                        const sumY = puntosY.reduce((a, b) => a + b, 0);
+                        const sumXY = puntosX.reduce((sum, x, i) => sum + x * puntosY[i], 0);
+                        const sumX2 = puntosX.reduce((sum, x) => sum + x * x, 0);
+
+                        // Pendiente (m) y ordenada (b)
+                        const m = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+                        const b = (sumY - m * sumX) / n;
+
+                        // Predicción: consumo diario basado en la tendencia
+                        const diasTranscurridos = (new Date().getTime() - fechaBase) / (1000 * 60 * 60 * 24);
+                        const consumoPredicho = m * diasTranscurridos + b;
+                        
+                        consumoPromedioDiario = Math.max(consumoPredicho / 7, 0.1); // Por semana, convertido a diario
+                        metodo = `📈 Regresión Lineal (${m > 0 ? '↗️ Tendencia creciente' : '↘️ Tendencia decreciente'})`;
+                    } else {
+                        // Fallback a promedio simple si no hay suficientes datos
+                        const totalSalidas = salidasRepuesto.reduce((sum, mov) => sum + mov.cantidad, 0);
+                        consumoPromedioDiario = salidasRepuesto.length > 0 ? totalSalidas / 30 : 0.5;
+                        metodo = '📊 Promedio Simple';
+                    }
+
+                    // Calcular días restantes
+                    const diasRestantes = consumoPromedioDiario > 0 
+                        ? Math.floor((repuesto.stockActual - repuesto.stockMinimo) / consumoPromedioDiario)
+                        : 999;
+
+                    // Clasificar
+                    let nivel, badge, accion;
+                    if (diasRestantes < 7) {
+                        nivel = 'critico';
+                        badge = '<span class="badge danger">🔴 Crítico</span>';
+                        accion = `Ordenar ${Math.ceil(consumoPromedioDiario * 30)} unidades YA`;
+                        criticos++;
+                    } else if (diasRestantes < 15) {
+                        nivel = 'advertencia';
+                        badge = '<span class="badge warning">⚠️ Advertencia</span>';
+                        accion = `Ordenar ${Math.ceil(consumoPromedioDiario * 30)} unidades pronto`;
+                        advertencia++;
+                    } else {
+                        nivel = 'estable';
+                        badge = '<span class="badge success">✅ Estable</span>';
+                        accion = 'Monitorear';
+                        estable++;
+                    }
+
+                    predicciones.push({
+                        repuesto,
+                        consumoPromedio: consumoPromedioDiario.toFixed(2),
+                        diasRestantes: diasRestantes > 999 ? '∞' : diasRestantes,
+                        nivel,
+                        badge,
+                        accion,
+                        metodo
+                    });
+                }
+
+                predicciones.sort((a, b) => {
+                    const diasA = a.diasRestantes === '∞' ? 9999 : a.diasRestantes;
+                    const diasB = b.diasRestantes === '∞' ? 9999 : b.diasRestantes;
+                    return diasA - diasB;
+                });
+
+                renderPredicciones(predicciones);
+
+                document.getElementById('criticos').textContent = criticos;
+                document.getElementById('advertencia').textContent = advertencia;
+                document.getElementById('estable').textContent = estable;
+
+            } catch (error) {
+                console.error('Error calculando predicciones:', error);
+            }
+        }
+
+        function renderPredicciones(predicciones) {
+            const tbody = document.getElementById('predictionsTable');
+            
+            tbody.innerHTML = predicciones.map(pred => `
+                <tr>
+                    <td>
+                        <strong>${pred.repuesto.codigo}</strong><br>
+                        <small style="color: #999;">${pred.repuesto.nombre}</small><br>
+                        <small style="color: #666; font-style: italic;">${pred.metodo}</small>
+                    </td>
+                    <td><strong>${pred.repuesto.stockActual}</strong></td>
+                    <td>${pred.consumoPromedio} und/día</td>
+                    <td><strong>${pred.diasRestantes}</strong> días</td>
+                    <td>${pred.badge}</td>
+                    <td style="color: ${pred.nivel === 'critico' ? '#d32f2f' : pred.nivel === 'advertencia' ? '#f57c00' : '#666'};">
+                        ${pred.accion}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPredicciones(predicciones) {
+            const tbody = document.getElementById('predictionsTable');
+            
+            tbody.innerHTML = predicciones.map(pred => `
+                <tr>
+                    <td>
+                        <strong>${pred.repuesto.codigo}</strong><br>
+                        <small style="color: #999;">${pred.repuesto.nombre}</small>
+                    </td>
+                    <td><strong>${pred.repuesto.stockActual}</strong></td>
+                    <td>${pred.consumoPromedio} und/día</td>
+                    <td><strong>${pred.diasRestantes}</strong> días</td>
+                    <td>${pred.badge}</td>
+                    <td style="color: ${pred.nivel === 'critico' ? '#d32f2f' : pred.nivel === 'advertencia' ? '#f57c00' : '#666'};">
+                        ${pred.accion}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function recalcular() {
+            document.getElementById('predictionsTable').innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 40px; color: #999;">
+                        🔄 Recalculando predicciones...
+                    </td>
+                </tr>
+            `;
+            
+            setTimeout(() => {
+                calcularPredicciones();
+            }, 1000);
+        }
+
+        function cerrarSesion() {
+            if (confirm('¿Estás seguro de cerrar sesión?')) {
+                auth.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        }
+    </script>
+</body>
+</html>

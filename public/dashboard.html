@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Andinos Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<script src="toast.js"></script>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-icon">
+                    <svg fill="none" stroke="white" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </div>
+                <span class="sidebar-title">Andinos Pro</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    <span>Panel de Control</span>
+                </a>
+                
+                <a href="inventory.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                    <span>Inventario</span>
+                </a>
+                
+                <a href="movements.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                    </svg>
+                    <span>Movimientos</span>
+                </a>
+                <a href="prediction.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Predicción IA</span>
+                </a>
+                <a href="#" class="nav-item" onclick="cerrarSesion()" style="margin-top: auto; border-top: 1px solid #333; padding-top: 20px;">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Panel de Control</h1>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-info">
+                        <h3>Repuestos Totales</h3>
+                        <div class="kpi-value" id="totalRepuestos">0</div>
+                    </div>
+                    <div class="kpi-icon blue">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-info">
+                        <h3>Stock Crítico</h3>
+                        <div class="kpi-value" id="stockCritico">0</div>
+                    </div>
+                    <div class="kpi-icon red">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-info">
+                        <h3>Solicitudes Mensuales</h3>
+                        <div class="kpi-value" id="solicitudesMes">0</div>
+                    </div>
+                    <div class="kpi-icon yellow">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-info">
+                        <h3>Cumplimiento de Stock</h3>
+                        <div class="kpi-value" id="cumplimiento">0%</div>
+                    </div>
+                    <div class="kpi-icon green">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>Tendencia de Movimientos</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="movimientosChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Movements -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>Movimientos Recientes</h2>
+                    <p class="card-subtitle">Un resumen de los últimos cambios en el stock.</p>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Repuesto</th>
+                            <th>Tipo</th>
+                            <th>Cantidad</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentMovements">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 40px; color: #999;">
+                                Cargando movimientos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // Verificar autenticación
+        auth.onAuthStateChanged(user => {
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                loadDashboardData();
+            }
+        });
+
+        async function loadDashboardData() {
+            try {
+                // Cargar repuestos
+                const repuestosSnapshot = await db.collection('repuestos').get();
+                const repuestos = repuestosSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                // Calcular KPIs
+                const totalRepuestos = repuestos.length;
+                const stockCritico = repuestos.filter(r => r.stockActual <= r.stockMinimo).length;
+                
+                // Calcular solicitudes del mes actual
+                const movimientosSnapshot = await db.collection('movimientos')
+                    .where('tipo', '==', 'salida')
+                    .get();
+                
+                const mesActual = new Date().getMonth();
+                const solicitudesMes = movimientosSnapshot.docs.filter(doc => {
+                    const fecha = new Date(doc.data().fecha);
+                    return fecha.getMonth() === mesActual;
+                }).length;
+                
+                // Calcular cumplimiento
+                const cumplimiento = totalRepuestos > 0 
+                    ? Math.round(((totalRepuestos - stockCritico) / totalRepuestos) * 100)
+                    : 0;
+                
+                // Actualizar KPIs
+                document.getElementById('totalRepuestos').textContent = totalRepuestos;
+                document.getElementById('stockCritico').textContent = stockCritico;
+                document.getElementById('solicitudesMes').textContent = solicitudesMes;
+                document.getElementById('cumplimiento').textContent = cumplimiento + '%';
+                
+                // Cargar movimientos recientes
+                loadRecentMovements();
+                
+                // Crear gráfico
+                createChart();
+                
+            } catch (error) {
+                console.error('Error cargando datos:', error);
+            }
+        }
+
+        async function loadRecentMovements() {
+            try {
+                const snapshot = await db.collection('movimientos')
+                    .orderBy('fecha', 'desc')
+                    .limit(5)
+                    .get();
+                
+                const tbody = document.getElementById('recentMovements');
+                
+                if (snapshot.empty) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 40px; color: #999;">
+                                No hay movimientos registrados
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                tbody.innerHTML = snapshot.docs.map(doc => {
+                    const data = doc.data();
+                    const badge = data.tipo === 'entrada' 
+                        ? '<span class="badge success">✓ Entrada</span>'
+                        : '<span class="badge danger">⊖ Salida</span>';
+                    
+                    return `
+                        <tr>
+                            <td>
+                                <strong>${data.repuesto}</strong><br>
+                                <small style="color: #999;">${data.codigo || ''}</small>
+                            </td>
+                            <td>${badge}</td>
+                            <td>${data.cantidad}</td>
+                            <td>${new Date(data.fecha).toLocaleDateString('es-PE')}</td>
+                        </tr>
+                    `;
+                }).join('');
+                
+            } catch (error) {
+                console.error('Error cargando movimientos:', error);
+            }
+        }
+
+        function createChart() {
+            const ctx = document.getElementById('movimientosChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio'],
+                    datasets: [{
+                        label: 'Entradas',
+                        data: [12, 19, 15, 25, 22, 30, 28],
+                        borderColor: '#4caf50',
+                        backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                        tension: 0.4
+                    }, {
+                        label: 'Salidas',
+                        data: [8, 15, 12, 18, 20, 24, 22],
+                        borderColor: '#f44336',
+                        backgroundColor: 'rgba(244, 67, 54, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+        // Cerrar sesión
+        function cerrarSesion() {
+            if (confirm('¿Estás seguro de cerrar sesión?')) {
+                auth.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        }
+    </script>
+</body>
+</html>

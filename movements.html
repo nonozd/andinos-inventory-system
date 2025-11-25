@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Movimientos - Andinos Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<script src="toast.js"></script>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-icon">
+                    <svg fill="none" stroke="white" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </div>
+                <span class="sidebar-title">Andinos Pro</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    <span>Panel de Control</span>
+                </a>
+                
+                <a href="inventory.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                    <span>Inventario</span>
+                </a>
+                
+                <a href="movements.html" class="nav-item active">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                    </svg>
+                    <span>Movimientos</span>
+                </a>
+                <a href="prediction.html" class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Predicción IA</span>
+                </a>
+                <a href="#" class="nav-item" onclick="cerrarSesion()" style="margin-top: auto; border-top: 1px solid #333; padding-top: 20px;">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Seguimiento de Movimientos</h1>
+            </div>
+
+            <!-- Controls -->
+            <div class="content-card">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Filtrar por nombre de repuesto...">
+                    </div>
+                    <button class="btn-export" onclick="exportPDF()">
+                        📄 Exportar PDF
+                    </button>
+                    <button class="btn-export" onclick="exportExcel()">
+                        📊 Exportar Excel
+                    </button>
+                    <button class="btn-add" onclick="openAddModal()">
+                        ➕ Registrar Movimiento
+                    </button>
+                </div>
+
+                <!-- Table -->
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Repuesto</th>
+                            <th>Tipo</th>
+                            <th>Cantidad</th>
+                            <th>Responsable</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movementsTable">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
+                                Cargando movimientos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Registrar Movimiento -->
+    <div id="movementModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registrar Movimiento</h2>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="card-subtitle">Registra una nueva entrada o salida de stock.</p>
+                
+                <form id="movementForm">
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <div style="display: flex; gap: 20px;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="tipo" value="entrada" checked>
+                                <span>Entrada (Abastecimiento)</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="tipo" value="salida">
+                                <span>Salida (Solicitud Mecánico)</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Repuesto</label>
+                        <select id="repuesto" required>
+                            <option value="">Selecciona un repuesto</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Cantidad</label>
+                        <input type="number" id="cantidad" min="1" value="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Responsable</label>
+                        <input type="text" id="responsable" placeholder="Ej: Nombre del mecánico o proveedor" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button class="btn-primary" onclick="saveMovement()">Registrar Movimiento</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        let allMovements = [];
+        let allRepuestos = [];
+        
+        // Verificar autenticación
+        auth.onAuthStateChanged(user => {
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                loadData();
+            }
+        });
+
+        // Cargar datos
+        async function loadData() {
+            try {
+                // Cargar repuestos para el selector
+                const repuestosSnap = await db.collection('repuestos').get();
+                allRepuestos = repuestosSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                const select = document.getElementById('repuesto');
+                select.innerHTML = '<option value="">Selecciona un repuesto</option>' +
+                    allRepuestos.map(r => `<option value="${r.id}">${r.codigo} - ${r.nombre}</option>`).join('');
+                
+                // Cargar movimientos
+                loadMovements();
+            } catch (error) {
+                console.error('Error cargando datos:', error);
+            }
+        }
+
+        // Cargar movimientos
+        async function loadMovements() {
+            try {
+                const snapshot = await db.collection('movimientos')
+                    .orderBy('fecha', 'desc')
+                    .get();
+                
+                allMovements = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderTable(allMovements);
+            } catch (error) {
+                console.error('Error cargando movimientos:', error);
+            }
+        }
+
+        // Renderizar tabla
+        function renderTable(movements) {
+            const tbody = document.getElementById('movementsTable');
+            
+            if (movements.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
+                            No hay movimientos registrados
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = movements.map(mov => {
+                const badge = mov.tipo === 'entrada' 
+                    ? '<span class="badge success">✓ Entrada</span>'
+                    : '<span class="badge danger">⊖ Salida</span>';
+                
+                return `
+                    <tr>
+                        <td>
+                            <strong>${mov.repuesto}</strong><br>
+                            <small style="color: #999;">${mov.codigo || ''}</small>
+                        </td>
+                        <td>${badge}</td>
+                        <td>${mov.cantidad}</td>
+                        <td>${mov.responsable}</td>
+                        <td>${new Date(mov.fecha).toLocaleDateString('es-PE', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Búsqueda
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const search = e.target.value.toLowerCase();
+            const filtered = allMovements.filter(mov => 
+                mov.repuesto.toLowerCase().includes(search) ||
+                (mov.codigo && mov.codigo.toLowerCase().includes(search))
+            );
+            renderTable(filtered);
+        });
+
+        // Abrir modal
+        function openAddModal() {
+            document.getElementById('movementForm').reset();
+            document.getElementById('movementModal').classList.add('active');
+        }
+
+        // Cerrar modal
+        function closeModal() {
+            document.getElementById('movementModal').classList.remove('active');
+        }
+
+        // Guardar movimiento
+// Guardar movimiento
+        async function saveMovement() {
+            const repuestoId = document.getElementById('repuesto').value;
+            const tipo = document.querySelector('input[name="tipo"]:checked').value;
+            const cantidad = parseInt(document.getElementById('cantidad').value);
+            const responsable = document.getElementById('responsable').value;
+            
+            if (!repuestoId || !cantidad || !responsable) {
+                showToast('Por favor completa todos los campos', 'warning');
+                return;
+            }
+            
+            try {
+                const repuesto = allRepuestos.find(r => r.id === repuestoId);
+                
+                // Guardar movimiento
+                await db.collection('movimientos').add({
+                    repuesto: repuesto.nombre,
+                    codigo: repuesto.codigo,
+                    tipo: tipo,
+                    cantidad: cantidad,
+                    responsable: responsable,
+                    fecha: new Date().toISOString()
+                });
+                
+                // Actualizar stock del repuesto
+                const nuevoStock = tipo === 'entrada' 
+                    ? repuesto.stockActual + cantidad
+                    : repuesto.stockActual - cantidad;
+                
+                if (nuevoStock < 0) {
+                    showToast('No hay suficiente stock para esta salida', 'error');
+                    return;
+                }
+                
+                await db.collection('repuestos').doc(repuestoId).update({
+                    stockActual: nuevoStock,
+                    ultimaActualizacion: new Date().toISOString()
+                });
+                
+                const tipoTexto = tipo === 'entrada' ? 'Entrada' : 'Salida';
+                showToast(`${tipoTexto} registrada correctamente: ${cantidad} unidades`, 'success');
+                
+                closeModal();
+                loadData();
+                
+            } catch (error) {
+                console.error('Error guardando movimiento:', error);
+                showToast('Error al registrar el movimiento', 'error');
+            }
+        }
+
+        // Exportar PDF
+        function exportPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            doc.setFontSize(18);
+            doc.text('Movimientos - Taller Andinos SAC', 14, 20);
+            
+            doc.setFontSize(10);
+            doc.text(`Fecha: ${new Date().toLocaleDateString('es-PE')}`, 14, 30);
+            
+            let y = 40;
+            allMovements.forEach((mov, index) => {
+                if (y > 270) {
+                    doc.addPage();
+                    y = 20;
+                }
+                
+                const tipoText = mov.tipo === 'entrada' ? 'ENTRADA' : 'SALIDA';
+                doc.text(`${mov.repuesto} - ${tipoText}`, 14, y);
+                doc.text(`Cantidad: ${mov.cantidad} | ${mov.responsable}`, 14, y + 5);
+                y += 12;
+            });
+            
+            doc.save('movimientos-andinos.pdf');
+        }
+
+        // Exportar Excel (CSV)
+        function exportExcel() {
+            let csv = 'Repuesto,Tipo,Cantidad,Responsable,Fecha\n';
+            allMovements.forEach(mov => {
+                csv += `${mov.repuesto},${mov.tipo},${mov.cantidad},${mov.responsable},${new Date(mov.fecha).toLocaleDateString('es-PE')}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'movimientos-andinos.csv';
+            a.click();
+            
+        }
+        // Cerrar sesión
+        function cerrarSesion() {
+            if (confirm('¿Estás seguro de cerrar sesión?')) {
+                auth.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        }
+    </script>
+</body>
+</html>
